@@ -4,7 +4,7 @@ import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import com.example.sos.data.datastore.dataStore
-import com.example.sos.data.repo.SettingDataStore
+import com.example.sos.data.repo.DataStoreRepo
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -24,7 +24,7 @@ object DataStoreModule {
 
     @Provides
     @Singleton
-    fun providesDataStoreRepo(dataStore: DataStore<Preferences>): SettingDataStore {
-        return SettingDataStore(dataStore)
+    fun providesDataStoreRepo(dataStore: DataStore<Preferences>): DataStoreRepo {
+        return DataStoreRepo(dataStore)
     }
 }
