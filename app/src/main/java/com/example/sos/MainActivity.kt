@@ -99,7 +99,11 @@ fun AppNavigation(
         }
 
         composable<DashBoard> {
-            DashBoard()
+            DashBoard(
+                onClickBack = {
+                    navController.popBackStack()
+                }
+            )
         }
     }
 }
