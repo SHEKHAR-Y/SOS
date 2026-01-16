@@ -3,6 +3,7 @@ plugins {
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
 
+    kotlin("plugin.serialization") version "2.0.21"
     kotlin("kapt")
     id("com.google.devtools.ksp")
     id("com.google.dagger.hilt.android")
@@ -66,8 +67,8 @@ dependencies {
     implementation(libs.hilt.android)
     // annotation processor for hilt
     kapt(libs.hilt.android.compiler)
-    // for compose
-    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    // for viewmodel
+    implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
 
     // room
     implementation(libs.androidx.room.runtime)
@@ -75,4 +76,10 @@ dependencies {
     ksp(libs.androidx.room.compiler)
     // coroutine support for room
     implementation(libs.androidx.room.ktx)
+
+    // compose navigation
+    implementation(libs.androidx.navigation.compose)
+
+    // preference datastore
+    implementation(libs.androidx.datastore.preferences)
 }
