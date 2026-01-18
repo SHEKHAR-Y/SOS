@@ -9,29 +9,57 @@ import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
+
+    primary = TechCyan,
+    onPrimary = Color.Black,
+
+    secondary = TechCyanLight,
+    onSecondary = Color.Black,
+
+    tertiary = CalmDanger,
+    onTertiary = Color.White,
+
+    background = TechDarkBackground,
+    onBackground = DarkTextPrimary,
+
+    surface = TechDarkSurface,
+    onSurface = DarkTextPrimary,
+
+    surfaceVariant = TechDarkSurfaceVariant,
+    onSurfaceVariant = DarkTextSecondary,
+
+    error = CalmDanger,
+    onError = Color.White
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
 
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
+    primary = TechCyan,
     onPrimary = Color.White,
-    onSecondary = Color.White,
+
+    secondary = TechCyanLight,
+    onSecondary = Color.Black,
+
+    tertiary = CalmDanger,
     onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+
+    background = TechLightBackground,
+    onBackground = LightTextPrimary,
+
+    surface = TechLightSurface,
+    onSurface = LightTextPrimary,
+
+    surfaceVariant = Color(0xFFE2E8F0),
+    onSurfaceVariant = LightTextSecondary,
+
+    error = CalmDanger,
+    onError = Color.White
 )
+
 
 @Composable
 fun SOSTheme(

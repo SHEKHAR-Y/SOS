@@ -35,4 +35,20 @@ class RoomViewModel @Inject constructor(
 
         }
     }
+
+    // insert user information (name)
+    private val _informationInserted = MutableStateFlow<Long?>(null)
+    val informationInserted = _informationInserted.asStateFlow()
+
+    fun insertUserInformation(name: String){
+        viewModelScope.launch {
+            try {
+                val result = roomRepo.insertInformation(name)
+                _informationInserted.value = result
+            } catch (e: Exception){
+                println(e.message)
+                _informationInserted.value = 0L
+            }
+        }
+    }
 }

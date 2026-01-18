@@ -84,9 +84,6 @@ fun AppNavigation(
             val entry by dataStoreViewModel.AppEntryPoint.collectAsState()
 
             OnBoardingScreen(
-                onClickExit = {
-                    navController.popBackStack()
-                },
                 onSuccess = {
                     dataStoreViewModel.setEntry(true)
                     if (entry == true) {

@@ -2,7 +2,9 @@ package com.example.sos.data.repo
 
 import com.example.sos.data.offline.Dao
 import com.example.sos.data.offline.Table1
+import com.example.sos.data.offline.Table2
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
 import javax.inject.Inject
 
 class RoomRepo @Inject constructor(
@@ -11,5 +13,17 @@ class RoomRepo @Inject constructor(
     // get all saved location
     fun getAllLocations(): Flow<List<Table1>>{
         return dao.getAllLocations()
+    }
+
+    // insert user information (name)
+    suspend fun insertInformation(name: String): Long {
+        val data = Table2(name = name)
+        val result = dao.insertUser(data)
+        return result
+    }
+
+    // get user information(name)
+    fun getInformation(): Flow<Table2?>{
+        return dao.getUserInfo()
     }
 }

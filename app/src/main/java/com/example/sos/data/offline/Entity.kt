@@ -11,3 +11,10 @@ data class Table1(
     val longitude: Double,
     val timeStamp: Long
 )
+
+@Entity(tableName = "User")
+data class Table2(
+    @PrimaryKey
+    val id: Int = 1,
+    val name: String
+)

@@ -2,10 +2,24 @@ package com.example.sos.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+// Core tech palette
+val TechCyan = Color(0xFF06B6D4)
+val TechCyanLight = Color(0xFF22D3EE)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+val TechDarkBackground = Color(0xFF0F172A)
+val TechDarkSurface = Color(0xFF111827)
+val TechDarkSurfaceVariant = Color(0xFF1F2937)
+
+val TechLightBackground = Color(0xFFF1F5F9)
+val TechLightSurface = Color(0xFFFFFFFF)
+
+val CalmDanger = Color(0xFFEF4444)
+val CalmSuccess = Color(0xFF22C55E)
+val CalmWarning = Color(0xFFF59E0B)
+
+// Text colors
+val DarkTextPrimary = Color(0xFFF8FAFC)
+val DarkTextSecondary = Color(0xFF94A3B8)
+
+val LightTextPrimary = Color(0xFF1F2937)
+val LightTextSecondary = Color(0xFF6B7280)
