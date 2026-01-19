@@ -15,9 +15,11 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.sos.module.AppEntry
 import com.example.sos.module.DashBoard
+import com.example.sos.module.EmergencyContact
 import com.example.sos.module.OnBoarding
 import com.example.sos.ui.theme.SOSTheme
 import com.example.sos.view.DashBoard
+import com.example.sos.view.InsertEmergencyContactScreen
 import com.example.sos.view.OnBoardingScreen
 import com.example.sos.viewModel.DataStoreViewModel
 import dagger.hilt.android.AndroidEntryPoint
@@ -97,6 +99,17 @@ fun AppNavigation(
 
         composable<DashBoard> {
             DashBoard(
+                onClickBack = {
+                    navController.popBackStack()
+                },
+                onClickInsert = {
+                    navController.navigate(EmergencyContact)
+                }
+            )
+        }
+
+        composable<EmergencyContact> {
+            InsertEmergencyContactScreen(
                 onClickBack = {
                     navController.popBackStack()
                 }

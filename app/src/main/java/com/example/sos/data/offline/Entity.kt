@@ -18,3 +18,11 @@ data class Table2(
     val id: Int = 1,
     val name: String
 )
+
+@Entity(tableName = "Emergency_Contacts")
+data class Table3(
+    @PrimaryKey(autoGenerate = true)
+    val id: Int = 0,
+    val name: String,
+    val phoneNumber: String
+)

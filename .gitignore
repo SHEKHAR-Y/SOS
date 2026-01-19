@@ -17,3 +17,7 @@ local.properties
 exit_icon.png
 left_arrow.png
 right_arrow.png
+app/release/
+app/build/
+*.dm
+

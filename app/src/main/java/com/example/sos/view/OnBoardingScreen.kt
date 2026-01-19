@@ -307,7 +307,7 @@ fun ExplainStep(
                 onClickBack()
             },
             modifier = Modifier
-                .background(MaterialTheme.colorScheme.onSecondary, CircleShape)
+                .background(MaterialTheme.colorScheme.background, CircleShape)
                 .border(2.dp, MaterialTheme.colorScheme.secondary, CircleShape)
         ) {
             Icon(
@@ -423,7 +423,7 @@ fun AskPermissionStep(
                 onClickBack()
             },
             modifier = Modifier
-                .background(MaterialTheme.colorScheme.onSecondary, CircleShape)
+                .background(MaterialTheme.colorScheme.background, CircleShape)
                 .border(2.dp, MaterialTheme.colorScheme.secondary, CircleShape)
         ) {
             Icon(
@@ -439,7 +439,7 @@ fun AskPermissionStep(
                 askAgain = !askAgain
             },
             modifier = Modifier
-                .background(MaterialTheme.colorScheme.onSecondary, CircleShape)
+                .background(MaterialTheme.colorScheme.background, CircleShape)
                 .border(2.dp, MaterialTheme.colorScheme.secondary, CircleShape)
         ) {
             Icon(

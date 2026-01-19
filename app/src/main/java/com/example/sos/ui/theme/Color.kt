@@ -10,7 +10,7 @@ val TechDarkBackground = Color(0xFF0F172A)
 val TechDarkSurface = Color(0xFF111827)
 val TechDarkSurfaceVariant = Color(0xFF1F2937)
 
-val TechLightBackground = Color(0xFFF1F5F9)
+val TechLightBackground = Color(0xFFFFFFFF)
 val TechLightSurface = Color(0xFFFFFFFF)
 
 val CalmDanger = Color(0xFFEF4444)

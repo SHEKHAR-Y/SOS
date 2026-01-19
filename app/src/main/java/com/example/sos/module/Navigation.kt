@@ -10,3 +10,6 @@ object OnBoarding
 
 @Serializable
 object DashBoard
+
+@Serializable
+object EmergencyContact

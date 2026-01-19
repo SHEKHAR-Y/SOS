@@ -20,4 +20,17 @@ interface Dao {
     // get user information
     @Query("SELECT * FROM User WHERE id = 1")
     fun getUserInfo(): Flow<Table2?>
+
+    // insert emergency contacts
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertEmergencyContact(table3: Table3): Long
+
+    // get emergency contacts
+    @Query("SELECT * FROM Emergency_Contacts")
+    fun getEmergencyContacts(): Flow<List<Table3>>
+
+    // remove emergency contact
+    @Query("DELETE FROM Emergency_Contacts WHERE id = :id")
+    suspend fun removeEmergencyContact(id: Int): Int
+
 }

@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.Room
 import com.example.sos.data.offline.Dao
 import com.example.sos.data.offline.LocationRoomDatabase
+import com.example.sos.data.offline.MIGRATION1_2
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -22,7 +23,9 @@ object RoomModule {
             context,
             LocationRoomDatabase::class.java,
             "LocationDatabase"
-        ).build()
+        )
+            .addMigrations(MIGRATION1_2)
+            .build()
     }
 
     @Provides
