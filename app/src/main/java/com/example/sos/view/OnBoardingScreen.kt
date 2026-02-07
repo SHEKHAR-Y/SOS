@@ -8,12 +8,14 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -361,19 +363,29 @@ fun ExplainStep(
 fun AskPermissionStep(
     onSuccess: () -> Unit, onClickBack: () -> Unit
 ) {
-    var askAgain by remember { mutableStateOf(false) }
+
+    var askPermission by remember { mutableStateOf(false) }
     var permissionStatus by remember { mutableStateOf(false) }
     // permission launcher for location
     val permissionLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.RequestPermission()
-    ) { isGranted ->
-        if (isGranted) {
-            permissionStatus = true
+        contract = ActivityResultContracts.RequestMultiplePermissions()
+    ) { permission ->
+        val locationGranted  = permission[Manifest.permission.ACCESS_FINE_LOCATION]
+        val sendSmsGranted = permission[Manifest.permission.SEND_SMS]
+
+        permissionStatus = (locationGranted ?: false) && (sendSmsGranted ?: false)
+    }
+    LaunchedEffect(askPermission) {
+        if(askPermission) {
+            permissionLauncher.launch(
+                arrayOf(
+                    Manifest.permission.ACCESS_FINE_LOCATION,
+                    Manifest.permission.SEND_SMS
+                )
+            )
         }
     }
-    LaunchedEffect(Unit, askAgain) {
-        permissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
-    }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -402,7 +414,7 @@ fun AskPermissionStep(
                 }
                 append(" requires access to your ")
                 withStyle(style = SpanStyle(fontWeight = FontWeight.Bold)) {
-                    append("precise location")
+                    append("precise location & Send SMS permissions.")
                 }
             },
             style = MaterialTheme.typography.bodySmall.copy(
@@ -415,39 +427,50 @@ fun AskPermissionStep(
             null,
             tint = Color.Unspecified,
             modifier = Modifier
-                .size(50.dp)
+                .size(250.dp)
         )
         Spacer(Modifier.height(10.dp))
-        IconButton(
-            onClick = {
-                onClickBack()
-            },
+        Row(
             modifier = Modifier
-                .background(MaterialTheme.colorScheme.background, CircleShape)
-                .border(2.dp, MaterialTheme.colorScheme.secondary, CircleShape)
+                .fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Icon(
-                painter = painterResource(R.drawable.left_arrow),
-                null,
+            IconButton(
+                onClick = {
+                    onClickBack()
+                },
                 modifier = Modifier
-                    .size(24.dp)
-            )
-        }
-        Spacer(Modifier.height(10.dp))
-        IconButton(
-            onClick = {
-                askAgain = !askAgain
-            },
-            modifier = Modifier
-                .background(MaterialTheme.colorScheme.background, CircleShape)
-                .border(2.dp, MaterialTheme.colorScheme.secondary, CircleShape)
-        ) {
-            Icon(
-                painter = painterResource(R.drawable.refresh),
-                null,
+                    .background(MaterialTheme.colorScheme.background, CircleShape)
+                    .border(2.dp, MaterialTheme.colorScheme.secondary, CircleShape)
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.left_arrow),
+                    null,
+                    modifier = Modifier
+                        .size(18.dp)
+                )
+            }
+            Spacer(Modifier.width(10.dp))
+            Button(
+                onClick = {
+                    askPermission = true
+                },
                 modifier = Modifier
-                    .size(24.dp)
-            )
+                    .weight(1f),
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.secondary,
+                    contentColor = Color.Black
+                ),
+                shape = RoundedCornerShape(15)
+            ) {
+                Text(
+                    "Ask Permission",
+                    style = MaterialTheme.typography.bodySmall.copy(
+                        fontWeight = FontWeight.Bold
+                    )
+                )
+            }
+            Spacer(Modifier.height(10.dp))
         }
         Spacer(Modifier.weight(1f))
         Text(

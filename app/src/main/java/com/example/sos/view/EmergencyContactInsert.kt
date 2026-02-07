@@ -6,9 +6,12 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
@@ -84,7 +87,6 @@ fun InsertEmergencyContactScreen(
     val focusManager = LocalFocusManager.current
 
     LaunchedEffect(Unit) {
-        roomViewModel.getEmergencyContacts()
         nameFocusRequester.requestFocus()
     }
 
@@ -126,14 +128,16 @@ fun InsertEmergencyContactScreen(
             )
         }
     ) { paddingValues ->
+
         LazyColumn(
             modifier = Modifier
                 .padding(
                     top = paddingValues.calculateTopPadding(),
-                    bottom = 20.dp,
+                    bottom = 30.dp,
                     start = 20.dp,
                     end = 20.dp
                 )
+                .navigationBarsPadding()
         ) {
             // instructions
             item {
@@ -178,7 +182,7 @@ fun InsertEmergencyContactScreen(
                                 .focusRequester(nameFocusRequester)
                                 .border(
                                     2.dp,
-                                    if(nameError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onBackground,
+                                    if (nameError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onBackground,
                                     RoundedCornerShape(20)
                                 )
                                 .fillMaxWidth(),
@@ -228,7 +232,7 @@ fun InsertEmergencyContactScreen(
                                 .focusRequester(phoneNumberFocusRequester)
                                 .border(
                                     2.dp,
-                                    if(phoneError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onBackground,
+                                    if (phoneError) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onBackground,
                                     RoundedCornerShape(20)
                                 )
                                 .fillMaxWidth(),
@@ -279,7 +283,7 @@ fun InsertEmergencyContactScreen(
                             onClick = {
                                 nameError = name.isEmpty()
                                 phoneError = phoneNumber.length != 10
-                                if(name.isEmpty() || phoneNumber.length != 10){
+                                if (name.isEmpty() || phoneNumber.length != 10) {
                                     return@Button
                                 }
                                 roomViewModel.insertEmergencyContact(name, phoneNumber)
@@ -358,11 +362,16 @@ fun InsertEmergencyContactScreen(
 
         Column(
             modifier = Modifier
-                .padding(20.dp)
+                .padding(
+                    horizontal = 20.dp,
+                    vertical = 10.dp
+                )
+                .navigationBarsPadding()
                 .fillMaxSize(),
             verticalArrangement = Arrangement.Bottom,
             horizontalAlignment = Alignment.CenterHorizontally
-        ) {
+        )
+        {
             Text(
                 buildAnnotatedString {
                     append("\nYour")
@@ -405,7 +414,7 @@ fun EmergencyContactItem(
     id: Int,
     name: String,
     phoneNumber: String,
-    onClickRemove:(Int) -> Unit
+    onClickRemove: (Int) -> Unit
 ) {
     Row(
         modifier = Modifier

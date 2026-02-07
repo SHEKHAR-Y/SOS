@@ -9,8 +9,11 @@ import com.example.sos.data.repo.RoomRepo
 import dagger.hilt.android.lifecycle.HiltViewModel
 import jakarta.inject.Inject
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 @HiltViewModel
@@ -78,7 +81,7 @@ class RoomViewModel @Inject constructor(
     fun insertEmergencyContact(name: String, phoneNumber: String) {
         viewModelScope.launch {
             try {
-                val data = Table3(name = name, phoneNumber =  phoneNumber)
+                val data = Table3(name = name, phoneNumber = phoneNumber)
                 val result = roomRepo.insertEmergencyContact(data)
                 _emergencyContactInserted.value = result
             } catch (e: Exception) {
@@ -88,34 +91,29 @@ class RoomViewModel @Inject constructor(
         }
     }
 
-    fun resetEmergencyContactInserted(){
+    fun resetEmergencyContactInserted() {
         _emergencyContactInserted.value = null
     }
 
 
     // get emergency contacts
-    private val _emergencyContacts = MutableStateFlow<List<Table3>?>(null)
-    val emergencyContacts = _emergencyContacts.asStateFlow()
-
-    fun getEmergencyContacts() {
-        viewModelScope.launch {
-            roomRepo.getEmergencyContacts()
-                .catch { e ->
-                    println(e.message)
-                    _emergencyContacts.value = null
-                }
-                .collect { result ->
-                    _emergencyContacts.value = result
-                }
+    val emergencyContacts: StateFlow<List<Table3>> = roomRepo.getEmergencyContacts()
+        .catch { e ->
+            emit(emptyList())
         }
-    }
+        .stateIn(
+            viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000L),
+            initialValue = emptyList()
+        )
+
 
     // remove emergency contact
-    fun removeEmergencyContact(id: Int){
+    fun removeEmergencyContact(id: Int) {
         viewModelScope.launch {
             try {
                 roomRepo.removeEmergencyContact(id)
-            } catch (e: Exception){
+            } catch (e: Exception) {
                 println(e.message)
             }
         }

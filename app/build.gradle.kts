@@ -44,6 +44,13 @@ android {
     buildFeatures {
         compose = true
     }
+    sourceSets {
+        getByName("main") {
+            assets {
+                srcDirs("src/main/assets")
+            }
+        }
+    }
 }
 
 dependencies {
@@ -84,5 +91,24 @@ dependencies {
     implementation(libs.androidx.datastore.preferences)
 
     // location service
-    implementation("com.google.android.gms:play-services-location:21.0.1")
+    implementation(libs.play.services.location)
+
+    // map libre for map
+    implementation(libs.android.sdk)
+
+    // retrofit
+    implementation(libs.retrofit)
+    // convertor
+    implementation(libs.retrofit2.converter.gson)
+    // logging interceptor
+    implementation(libs.logging.interceptor)
+
+    // mapsforge for map
+    implementation("org.mapsforge:mapsforge-map-android:0.21.0")
+    implementation("org.mapsforge:mapsforge-themes:0.21.0")
+
+    implementation(libs.androidx.appcompat)
+
+
+
 }

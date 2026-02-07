@@ -20,7 +20,7 @@ private val DarkColorScheme = darkColorScheme(
     secondary = TechCyanLight,
     onSecondary = Color.Black,
 
-    tertiary = CalmDanger,
+    tertiary = CalmSuccess,
     onTertiary = Color.White,
 
     background = TechDarkBackground,
@@ -44,7 +44,7 @@ private val LightColorScheme = lightColorScheme(
     secondary = TechCyanLight,
     onSecondary = Color.Black,
 
-    tertiary = CalmDanger,
+    tertiary = CalmSuccess,
     onTertiary = Color.White,
 
     background = TechLightBackground,
@@ -53,11 +53,12 @@ private val LightColorScheme = lightColorScheme(
     surface = TechLightSurface,
     onSurface = LightTextPrimary,
 
-    surfaceVariant = Color(0xFFE2E8F0),
+    surfaceVariant = Color(0xFFE8E8E8),
     onSurfaceVariant = LightTextSecondary,
 
     error = CalmDanger,
     onError = Color.White
+
 )
 
 

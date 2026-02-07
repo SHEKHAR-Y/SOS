@@ -1,9 +1,10 @@
 package com.example.sos.data.location
 
+import android.Manifest
 import android.content.Context
 import android.location.Location
-import android.os.Handler
 import android.os.Looper
+import androidx.annotation.RequiresPermission
 import com.google.android.gms.location.LocationCallback
 import com.google.android.gms.location.LocationRequest
 import com.google.android.gms.location.LocationResult
@@ -18,46 +19,38 @@ class LocationProvider(
         LocationServices.getFusedLocationProviderClient(context)
 
     private var locationCallback: LocationCallback? = null
-    private var bestLocation: Location? = null
 
-    fun captureLocation(
-        timeoutMillis: Long = 10_000L,
-        onResult: (Location?) -> Unit
-    ) {
-        val locationRequest = LocationRequest.Builder(
+    @RequiresPermission(allOf = [Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION])
+    fun onStartLocationFetch(
+        onLocation:(Location) -> Unit
+    ){
+        if(locationCallback != null) return
+
+        val request = LocationRequest.Builder(
             Priority.PRIORITY_HIGH_ACCURACY,
-            1000L
+            5_000L
         )
-            .setMinUpdateIntervalMillis(500L)
+            .setMinUpdateIntervalMillis(2_000L)
             .setWaitForAccurateLocation(false)
             .build()
 
-        locationCallback = object : LocationCallback() {
-            override fun onLocationResult(result: LocationResult) {
-                for (location in result.locations) {
-                    if (bestLocation == null ||
-                        location.accuracy < bestLocation!!.accuracy
-                    ) {
-                        bestLocation = location
-                    }
+        locationCallback = object : LocationCallback(){
+            override fun onLocationResult(p0: LocationResult) {
+                p0.lastLocation?.let { location ->
+                    onLocation(location)
                 }
             }
         }
 
         fusedLocationClient.requestLocationUpdates(
-            locationRequest,
+            request,
             locationCallback!!,
             Looper.getMainLooper()
         )
-
-        // Stop after timeout
-        Handler(Looper.getMainLooper()).postDelayed({
-            stop()
-            onResult(bestLocation)
-        }, timeoutMillis)
     }
 
-    private fun stop() {
+
+    fun stop() {
         locationCallback?.let {
             fusedLocationClient.removeLocationUpdates(it)
         }

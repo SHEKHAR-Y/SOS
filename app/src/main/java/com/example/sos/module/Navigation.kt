@@ -13,3 +13,9 @@ object DashBoard
 
 @Serializable
 object EmergencyContact
+
+@Serializable
+object SosTriggered
+
+@Serializable
+object Map

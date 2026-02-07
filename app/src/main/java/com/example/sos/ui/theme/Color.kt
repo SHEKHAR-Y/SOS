@@ -14,7 +14,7 @@ val TechLightBackground = Color(0xFFFFFFFF)
 val TechLightSurface = Color(0xFFFFFFFF)
 
 val CalmDanger = Color(0xFFEF4444)
-val CalmSuccess = Color(0xFF22C55E)
+val CalmSuccess = Color(0xFF158F42)
 val CalmWarning = Color(0xFFF59E0B)
 
 // Text colors
